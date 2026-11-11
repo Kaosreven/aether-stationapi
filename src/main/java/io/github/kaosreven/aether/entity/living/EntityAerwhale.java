@@ -11,7 +11,7 @@ import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.server.entity.MobSpawnDataProvider;
 import net.modificationstation.stationapi.api.util.Identifier;
 
-import static io.github.kaosreven.aether.entity.AetherEntities.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 
 public class EntityAerwhale extends FlyingEntity implements Monster, MobSpawnDataProvider {
     public int prevAttackCounter;
@@ -240,6 +240,6 @@ public class EntityAerwhale extends FlyingEntity implements Monster, MobSpawnDat
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("Aerwhale");
+        return NAMESPACE.id("Aerwhale");
     }
 }

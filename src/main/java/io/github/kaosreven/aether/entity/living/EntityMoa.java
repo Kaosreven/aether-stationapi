@@ -14,7 +14,7 @@ import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.server.entity.MobSpawnDataProvider;
 import net.modificationstation.stationapi.api.util.Identifier;
 
-import static io.github.kaosreven.aether.entity.AetherEntities.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 
 public class EntityMoa extends EntityAetherAnimal implements MobSpawnDataProvider, MountInput {
     private float mountForward;
@@ -367,6 +367,6 @@ public class EntityMoa extends EntityAetherAnimal implements MobSpawnDataProvide
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("Moa");
+        return NAMESPACE.id("Moa");
     }
 }

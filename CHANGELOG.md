@@ -12,4 +12,4 @@
 * Fix Valkyrie and HomeShot to actually work in multiplayer
 * Add tracking params to almost all entities to actually try to sync them
 * Add Aerwhale multiplayer AI
-* Block Entities no longer have hardcoded name in gui
+* cleanup process of registering blocks and items because goddamn it was a redundant mess

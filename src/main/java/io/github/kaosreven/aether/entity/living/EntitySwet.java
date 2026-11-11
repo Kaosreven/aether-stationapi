@@ -19,7 +19,7 @@ import net.modificationstation.stationapi.api.util.TriState;
 
 import java.util.List;
 
-import static io.github.kaosreven.aether.entity.AetherEntities.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 
 @HasTrackingParameters(trackingDistance = 30, updatePeriod = 1, sendVelocity = TriState.TRUE)
 public class EntitySwet extends EntityAetherAnimal implements MobSpawnDataProvider {
@@ -495,6 +495,6 @@ public class EntitySwet extends EntityAetherAnimal implements MobSpawnDataProvid
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("Swet");
+        return NAMESPACE.id("Swet");
     }
 }

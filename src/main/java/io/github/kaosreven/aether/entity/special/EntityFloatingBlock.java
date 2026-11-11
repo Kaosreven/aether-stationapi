@@ -14,7 +14,7 @@ import net.modificationstation.stationapi.api.util.TriState;
 
 import java.util.List;
 
-import static io.github.kaosreven.aether.entity.AetherEntities.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 
 @HasTrackingParameters(trackingDistance = 50, sendVelocity = TriState.TRUE, updatePeriod = 1)
 public class EntityFloatingBlock extends Entity implements EntitySpawnDataProvider {
@@ -127,6 +127,6 @@ public class EntityFloatingBlock extends Entity implements EntitySpawnDataProvid
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("FloatingBlock");
+        return NAMESPACE.id("FloatingBlock");
     }
 }

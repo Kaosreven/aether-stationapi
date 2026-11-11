@@ -24,7 +24,7 @@ import net.modificationstation.stationapi.api.util.TriState;
 
 import java.util.List;
 
-import static io.github.kaosreven.aether.entity.AetherEntities.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 import static io.github.kaosreven.aether.util.ChatUtil.chatLine;
 
 @HasTrackingParameters(trackingDistance = 30, updatePeriod = 1, sendVelocity = TriState.TRUE)
@@ -54,7 +54,7 @@ public class EntitySlider extends FlyingEntity implements BossLivingEntity, MobS
         this.yaw = 0.0F;
         this.pitch = 0.0F;
         this.setBoundingBoxSpacing(2.0F, 2.0F);
-        this.health = 500;
+        this.health = this.maxHealth = 500;
         this.dennis = 1;
         this.texture = "aether:stationapi/textures/mobs/sliderSleep.png";
         this.chatTime = 60;
@@ -617,7 +617,7 @@ public class EntitySlider extends FlyingEntity implements BossLivingEntity, MobS
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("Slider");
+        return NAMESPACE.id("Slider");
     }
 
     @Override

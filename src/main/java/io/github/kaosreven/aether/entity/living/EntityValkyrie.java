@@ -24,7 +24,7 @@ import net.modificationstation.stationapi.api.util.TriState;
 
 import java.util.List;
 
-import static io.github.kaosreven.aether.entity.AetherEntities.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 import static io.github.kaosreven.aether.util.ChatUtil.chatLine;
 
 @HasTrackingParameters(trackingDistance = 30, updatePeriod = 1, sendVelocity = TriState.TRUE)
@@ -73,10 +73,11 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
         if (flag) {
             this.health = this.maxHealth = 500;
             this.boss = true;
+            this.texture = "aether:stationapi/textures/mobs/valkyrie2.png";
         } else {
             this.health = this.maxHealth = 50;
+            this.texture = "aether:stationapi/textures/mobs/valkyrie.png";
         }
-        updateTextureFromState();
         this.teleTimer = this.random.nextInt(250);
         this.movementSpeed = 0.5F;
         this.timeLeft = 1200;
@@ -627,6 +628,6 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("Valkyrie");
+        return NAMESPACE.id("Valkyrie");
     }
 }

@@ -17,7 +17,7 @@ import net.modificationstation.stationapi.api.util.TriState;
 import java.util.ArrayList;
 import java.util.List;
 
-import static io.github.kaosreven.aether.entity.AetherEntities.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 
 @HasTrackingParameters(trackingDistance = 30, updatePeriod = 1, sendVelocity = TriState.TRUE)
 public class EntityWhirly extends EntityAetherAnimal implements MobSpawnDataProvider {
@@ -214,6 +214,6 @@ public class EntityWhirly extends EntityAetherAnimal implements MobSpawnDataProv
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("Whirlwind");
+        return NAMESPACE.id("Whirlwind");
     }
 }

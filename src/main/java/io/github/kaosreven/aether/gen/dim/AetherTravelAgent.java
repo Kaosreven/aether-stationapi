@@ -9,14 +9,8 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.dimension.PortalForcer;
-import net.modificationstation.stationapi.api.registry.BlockRegistry;
-import net.modificationstation.stationapi.api.tag.TagKey;
-import net.modificationstation.stationapi.api.util.Identifier;
 
-import java.util.List;
 import java.util.Random;
-
-import static io.github.kaosreven.aether.blockentity.AetherBlockEntities.MOD_ID;
 
 public class AetherTravelAgent extends PortalForcer {
     private final Random rand = new Random();

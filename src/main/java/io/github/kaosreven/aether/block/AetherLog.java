@@ -17,6 +17,8 @@ import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.Random;
 
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
+
 public class AetherLog extends TemplateBlock implements MetaNamedBlockItemProvider {
     private static final Random rand = new Random();
     public static int sprTop;
@@ -51,7 +53,7 @@ public class AetherLog extends TemplateBlock implements MetaNamedBlockItemProvid
                     count = 2;
                 }
                  */
-                TagKey<Item> goldenAmberHarvester = TagKey.of(ItemRegistry.INSTANCE.getKey(), Identifier.of("aether:golden_amber_harvesters"));
+                TagKey<Item> goldenAmberHarvester = TagKey.of(ItemRegistry.KEY, NAMESPACE.id("golden_amber_harvesters"));
                 ItemStack heldItem = player.inventory.main[player.inventory.selectedSlot];
 
                 if (heldItem != null && heldItem.isIn(goldenAmberHarvester)) {

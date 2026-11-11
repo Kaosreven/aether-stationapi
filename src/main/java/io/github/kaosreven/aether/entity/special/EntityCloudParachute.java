@@ -18,7 +18,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static io.github.kaosreven.aether.entity.AetherEntities.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 
 @HasTrackingParameters(trackingDistance = 50, sendVelocity = TriState.TRUE, updatePeriod = 1)
 public class EntityCloudParachute extends Entity implements EntitySpawnDataProvider {
@@ -208,6 +208,6 @@ public class EntityCloudParachute extends Entity implements EntitySpawnDataProvi
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("CloudParachute");
+        return NAMESPACE.id("CloudParachute");
     }
 }

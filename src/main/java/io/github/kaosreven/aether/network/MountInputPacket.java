@@ -9,18 +9,16 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.modificationstation.stationapi.api.network.packet.MessagePacket;
 import net.modificationstation.stationapi.api.network.packet.PacketHelper;
-import net.modificationstation.stationapi.api.registry.MessageListenerRegistry;
-import net.modificationstation.stationapi.api.registry.Registry;
 import net.modificationstation.stationapi.api.util.Identifier;
 
-import static io.github.kaosreven.aether.entity.AetherEntities.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 
 /**
  * Syncs rider input (forward, strafe, jump) from client to server for Aether mounts.
  * Called every client tick when the player is riding a MountInput entity.
  */
 public class MountInputPacket {
-    public static final Identifier ID = MOD_ID.id("mount_input");
+    public static final Identifier ID = NAMESPACE.id("mount_input");
 
     public static void handle(PlayerEntity player, MessagePacket packet) {
         if (player == null) return;

@@ -17,7 +17,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.Random;
 
-import static io.github.kaosreven.aether.blockentity.AetherBlockEntities.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 
 public class Freezer extends TemplateBlockWithEntity {
     public static int sideTexture;
@@ -86,7 +86,7 @@ public class Freezer extends TemplateBlockWithEntity {
     public boolean onUse(World world, int i, int j, int k, PlayerEntity player) {
         if (!world.isRemote) {
             BlockEntityFreezer tileentityFreezer = (BlockEntityFreezer) world.getBlockEntity(i, j, k);
-            GuiHelper.openGUI(player, MOD_ID.id("freezer"), tileentityFreezer, new ContainerEnchanter(player.inventory, tileentityFreezer));
+            GuiHelper.openGUI(player, NAMESPACE.id("freezer"), tileentityFreezer, new ContainerEnchanter(player.inventory, tileentityFreezer));
         }
         return true;
     }

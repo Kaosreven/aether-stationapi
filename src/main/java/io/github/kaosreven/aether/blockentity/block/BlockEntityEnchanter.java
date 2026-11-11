@@ -8,10 +8,10 @@ import net.minecraft.item.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-import static io.github.kaosreven.aether.block.AetherBlocks.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 
 public class BlockEntityEnchanter extends BlockEntityAetherMachine implements Inventory {
-    private static final List<Enchantment> enchantments = new ArrayList<>();
+    public static final List<Enchantment> Enchantments = new ArrayList<>();
 
     static {
         addEnchantment(new ItemStack(AetherBlocks.GravititeOre, 1), new ItemStack(AetherBlocks.EnchantedGravitite, 1), 1000);
@@ -98,18 +98,18 @@ public class BlockEntityEnchanter extends BlockEntityAetherMachine implements In
         addEnchantment(new ItemStack(AetherItems.DartShooter, 1, 0), new ItemStack(AetherItems.DartShooter, 1, 2), 2000);
     }
 
-    private Enchantment currentEnchantment;
+    public Enchantment currentEnchantment;
 
     public BlockEntityEnchanter() {
     }
 
     public static void addEnchantment(ItemStack from, ItemStack to, int i) {
-        enchantments.add(new Enchantment(from, to, i));
+        Enchantments.add(new Enchantment(from, to, i));
     }
 
     @Override
     public String getName() {
-        return MOD_ID.id("Enchanter").path;
+        return NAMESPACE.id("Enchanter").path;
     }
 
     public void tick() {
@@ -146,7 +146,7 @@ public class BlockEntityEnchanter extends BlockEntityAetherMachine implements In
         if (this.currentEnchantment == null) {
             ItemStack itemstack = this.getStack(0);
 
-            for (Enchantment enchantment : enchantments) {
+            for (Enchantment enchantment : Enchantments) {
                 if (itemstack != null && enchantment != null && itemstack.itemId == enchantment.enchantFrom.itemId) {
                     if (this.ItemStacks[2] == null) {
                         this.currentEnchantment = enchantment;
@@ -161,7 +161,7 @@ public class BlockEntityEnchanter extends BlockEntityAetherMachine implements In
 
     }
 
-    static class Enchantment {
+    public static class Enchantment {
         public ItemStack enchantFrom;
         public ItemStack enchantTo;
         public int enchantPowerNeeded;

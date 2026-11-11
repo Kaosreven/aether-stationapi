@@ -9,8 +9,6 @@ import net.minecraft.item.ItemStack;
 import net.modificationstation.stationapi.api.event.recipe.RecipeRegisterEvent;
 import net.modificationstation.stationapi.api.recipe.CraftingRegistry;
 
-import java.util.Objects;
-
 public class AetherRecipes {
     @EventListener
     public void registerRecipes(RecipeRegisterEvent event) {

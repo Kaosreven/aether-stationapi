@@ -8,8 +8,9 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public class Aether implements ModInitializer {
-    public static final String MOD_ID = "aether";
-    public static Logger LOGGER = LogManager.getLogger(MOD_ID);
+    @SuppressWarnings("UnstableApiUsage")
+    public static final Namespace NAMESPACE = Namespace.resolve();
+    public static final Logger LOGGER = NAMESPACE.getLogger("AetherEx");
 
     @Override
     public void onInitialize() {

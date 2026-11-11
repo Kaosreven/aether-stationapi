@@ -17,7 +17,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.Random;
 
-import static io.github.kaosreven.aether.blockentity.AetherBlockEntities.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 
 public class Enchanter extends TemplateBlockWithEntity {
     public static int sideTexture;
@@ -87,7 +87,7 @@ public class Enchanter extends TemplateBlockWithEntity {
     public boolean onUse(World world, int i, int j, int k, PlayerEntity player) {
         if (!world.isRemote) {
             BlockEntityEnchanter tileentityEnchanter = (BlockEntityEnchanter) world.getBlockEntity(i, j, k);
-            GuiHelper.openGUI(player, MOD_ID.id("enchanter"), tileentityEnchanter, new ContainerEnchanter(player.inventory, tileentityEnchanter));
+            GuiHelper.openGUI(player, NAMESPACE.id("enchanter"), tileentityEnchanter, new ContainerEnchanter(player.inventory, tileentityEnchanter));
         }
         return true;
     }

@@ -14,6 +14,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.List;
 
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
+
 @Mixin(CraftingRecipeManager.class)
 public abstract class CraftingRecipeManagerMixin
 {
@@ -43,6 +45,6 @@ public abstract class CraftingRecipeManagerMixin
 	@Unique
     private static boolean isAetherItem(ItemStack stack)
 	{
-		return stack.getItem().getTranslationKey().contains(AetherBlocks.MOD_ID.toString());
+		return stack.getItem().getTranslationKey().contains(NAMESPACE.toString());
 	}
 }

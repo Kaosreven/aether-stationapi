@@ -14,16 +14,14 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.modificationstation.stationapi.api.event.achievement.AchievementRegisterEvent;
 import net.modificationstation.stationapi.api.event.container.slot.ItemUsedInCraftingEvent;
-import net.modificationstation.stationapi.api.mod.entrypoint.Entrypoint;
 import net.modificationstation.stationapi.api.template.achievement.AchievementTemplate;
-import net.modificationstation.stationapi.api.util.Namespace;
 import net.modificationstation.stationapi.api.util.SideUtil;
 
 import java.util.ArrayList;
 
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
+
 public class AetherAchievements {
-    @Entrypoint.Namespace
-    public static Namespace NAMESPACE;
 
     public static int acOff = 800;
 

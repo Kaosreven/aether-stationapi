@@ -16,7 +16,7 @@ import net.modificationstation.stationapi.api.server.entity.HasTrackingParameter
 import net.modificationstation.stationapi.api.util.Identifier;
 import net.modificationstation.stationapi.api.util.TriState;
 
-import static io.github.kaosreven.aether.entity.AetherEntities.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 
 @HasTrackingParameters(trackingDistance = 50, sendVelocity = TriState.TRUE, updatePeriod = 1)
 public class EntityFiroBall extends FlyingEntity implements EntitySpawnDataProvider {
@@ -266,6 +266,6 @@ public class EntityFiroBall extends FlyingEntity implements EntitySpawnDataProvi
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("FiroBall");
+        return NAMESPACE.id("FiroBall");
     }
 }

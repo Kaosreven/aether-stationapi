@@ -17,7 +17,7 @@ public abstract class FireBlockMixin {
     private void onBlockPlaced(World world, int x, int y, int z, Operation<Void> original) {
         if (world.dimension instanceof AetherDimension) {
             BlockState below = world.getBlockState(x, y - 1, z);
-            boolean infiniteBurn = below != null && below.isIn(TagKey.of(BlockRegistry.INSTANCE.getKey(), Identifier.of("minecraft:infiniburn")));
+            boolean infiniteBurn = below != null && below.isIn(TagKey.of(BlockRegistry.KEY, Identifier.of("minecraft:infiniburn")));
             if (!infiniteBurn) {
                 world.setBlock(x, y, z, 0);
                 // Fizz sound (same feel as the water bucket-in-Nether behavior)

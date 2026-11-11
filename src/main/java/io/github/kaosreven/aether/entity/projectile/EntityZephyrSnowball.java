@@ -15,7 +15,7 @@ import net.modificationstation.stationapi.api.util.TriState;
 
 import java.util.List;
 
-import static io.github.kaosreven.aether.entity.AetherEntities.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 
 @HasTrackingParameters(trackingDistance = 50, sendVelocity = TriState.TRUE, updatePeriod = 1)
 public class EntityZephyrSnowball extends Entity implements EntitySpawnDataProvider {
@@ -239,6 +239,6 @@ public class EntityZephyrSnowball extends Entity implements EntitySpawnDataProvi
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("ZephyrSnowball");
+        return NAMESPACE.id("ZephyrSnowball");
     }
 }

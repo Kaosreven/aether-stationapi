@@ -17,6 +17,7 @@
   "icon": "assets/${mod_id}/icon.png",
 
   "environment": "*",
+  "accessWidener": "${mod_id}.accessWidener",
   "entrypoints": {
     "main": [
       "${maven_group}.${mod_id}.Aether"

@@ -19,7 +19,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 import java.util.List;
 import java.util.Random;
 
-import static io.github.kaosreven.aether.blockentity.AetherBlockEntities.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 
 public class TreasureChest extends TemplateChestBlock {
     public static int sideTexture;
@@ -74,7 +74,7 @@ public class TreasureChest extends TemplateChestBlock {
     public ItemStack getLootFromTag(final Random random, String tag) {
         TagKey<Item> LOOT = TagKey.of(
                 ItemRegistry.KEY,
-                Identifier.of(MOD_ID, tag)
+                NAMESPACE.id(tag)
         );
         List<Item> tagItems = ItemRegistry.INSTANCE.getOrCreateEntryList(LOOT)
                 .stream()
@@ -89,7 +89,7 @@ public class TreasureChest extends TemplateChestBlock {
         if (level.getBlockEntity(x, y, z) instanceof BlockEntityTreasureChest treasureChest) {
             final int meta = level.getBlockMeta(x, y, z);
             if (meta == 5) {
-                GuiHelper.openGUI(player, MOD_ID.id("treasure_chest"), treasureChest, new GenericContainerScreenHandler(player.inventory, treasureChest));
+                GuiHelper.openGUI(player, NAMESPACE.id("treasure_chest"), treasureChest, new GenericContainerScreenHandler(player.inventory, treasureChest));
                 return true;
             }
             if (meta > 1 && !level.isRemote) {
@@ -97,7 +97,7 @@ public class TreasureChest extends TemplateChestBlock {
                 level.setBlockMeta(x, y, z, 1);
             }
             if (meta == 0) {
-                GuiHelper.openGUI(player, MOD_ID.id("treasure_chest"), treasureChest, new GenericContainerScreenHandler(player.inventory, treasureChest));
+                GuiHelper.openGUI(player, NAMESPACE.id("treasure_chest"), treasureChest, new GenericContainerScreenHandler(player.inventory, treasureChest));
                 return true;
             }
             if (level.isRemote) {

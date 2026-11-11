@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.OptionalInt;
 
-import static io.github.kaosreven.aether.gen.dim.AetherDimensions.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 
 @Mixin(Entity.class)
 public abstract class EntityMixinPoisonFallVoid implements AetherPoison {
@@ -54,7 +54,7 @@ public abstract class EntityMixinPoisonFallVoid implements AetherPoison {
     @Redirect(method = "baseTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;tickInVoid()V"))
     public void modify(Entity instance) {
         if (instance instanceof PlayerEntity player) {
-            @NotNull OptionalInt dimensionId = DimensionRegistry.INSTANCE.getLegacyId(MOD_ID.id("the_aether"));
+            @NotNull OptionalInt dimensionId = DimensionRegistry.INSTANCE.getLegacyId(NAMESPACE.id("the_aether"));
 
             if (dimensionId.isPresent() && player.dimensionId == dimensionId.getAsInt()) {
                 if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT) {

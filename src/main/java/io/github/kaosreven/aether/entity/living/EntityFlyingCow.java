@@ -12,7 +12,7 @@ import net.modificationstation.stationapi.api.server.entity.MobSpawnDataProvider
 import net.modificationstation.stationapi.api.util.Identifier;
 import net.modificationstation.stationapi.api.util.TriState;
 
-import static io.github.kaosreven.aether.entity.AetherEntities.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 
 @HasTrackingParameters(trackingDistance = 30, updatePeriod = 1, sendVelocity = TriState.TRUE)
 public class EntityFlyingCow extends EntityAetherAnimal implements MobSpawnDataProvider, MountInput {
@@ -237,6 +237,6 @@ public class EntityFlyingCow extends EntityAetherAnimal implements MobSpawnDataP
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("FlyingCow");
+        return NAMESPACE.id("FlyingCow");
     }
 }

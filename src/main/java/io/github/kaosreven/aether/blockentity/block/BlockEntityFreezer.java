@@ -9,7 +9,7 @@ import net.minecraft.item.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-import static io.github.kaosreven.aether.block.AetherBlocks.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 
 public class BlockEntityFreezer extends BlockEntityAetherMachine implements Inventory {
     public static final List<Frozen> frozen = new ArrayList<>();
@@ -36,7 +36,7 @@ public class BlockEntityFreezer extends BlockEntityAetherMachine implements Inve
 
     @Override
     public String getName() {
-        return MOD_ID.id("Freezer").path;
+        return NAMESPACE.id("Freezer").path;
     }
 
     @Override

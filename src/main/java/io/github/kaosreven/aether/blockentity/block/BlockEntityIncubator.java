@@ -8,7 +8,7 @@ import io.github.kaosreven.aether.util.MoaColor;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.inventory.Inventory;
 
-import static io.github.kaosreven.aether.block.AetherBlocks.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 
 public class BlockEntityIncubator extends BlockEntityAetherMachine implements Inventory {
     public BlockEntityIncubator() {
@@ -26,7 +26,7 @@ public class BlockEntityIncubator extends BlockEntityAetherMachine implements In
 
     @Override
     public String getName() {
-        return MOD_ID.id("Incubator").path;
+        return NAMESPACE.id("Incubator").path;
     }
 
     @Override

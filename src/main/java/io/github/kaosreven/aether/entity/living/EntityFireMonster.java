@@ -24,7 +24,7 @@ import net.modificationstation.stationapi.api.util.TriState;
 
 import java.util.List;
 
-import static io.github.kaosreven.aether.entity.AetherEntities.MOD_ID;
+import static io.github.kaosreven.aether.Aether.NAMESPACE;
 import static io.github.kaosreven.aether.util.ChatUtil.chatLine;
 
 @HasTrackingParameters(trackingDistance = 30, updatePeriod = 1, sendVelocity = TriState.TRUE)
@@ -60,7 +60,7 @@ public class EntityFireMonster extends FlyingEntity implements BossLivingEntity,
         this.orgY = MathHelper.floor(this.boundingBox.minY) + 1;
         this.orgZ = MathHelper.floor(this.z);
         this.wideness = 10;
-        this.health = 50;
+        this.health = this.maxHealth = 50;
         this.speedness = 0.5 - (double) this.health / 70.0 * 0.2;
         this.direction = 0;
         this.entCount = this.random.nextInt(6);
@@ -526,6 +526,6 @@ public class EntityFireMonster extends FlyingEntity implements BossLivingEntity,
 
     @Override
     public Identifier getHandlerIdentifier() {
-        return MOD_ID.id("FireMonster");
+        return NAMESPACE.id("FireMonster");
     }
 }

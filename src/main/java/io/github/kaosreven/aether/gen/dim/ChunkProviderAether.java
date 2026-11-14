@@ -13,7 +13,7 @@ import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.ChunkSource;
 import net.minecraft.world.gen.feature.Feature;
 import net.minecraft.world.gen.feature.LakeFeature;
-import net.modificationstation.stationapi.api.block.BlockState;
+import net.modificationstation.stationapi.impl.world.chunk.ChunkSection;
 import net.modificationstation.stationapi.impl.world.chunk.FlattenedChunk;
 
 public class ChunkProviderAether implements ChunkSource {
@@ -43,58 +43,49 @@ public class ChunkProviderAether implements ChunkSource {
         this.forestNoise = new OctavePerlinNoiseSampler(random, 8);
     }
 
+    /*
     // Build the base terrain using noise generation
     public void buildTerrain(int chunkX, int chunkZ, FlattenedChunk chunk) {
-        byte sizeXZ = 2;  // chunk subdivision size
-        int sizeXZPlus1 = sizeXZ + 1;
-        byte sizeY = 33;  // vertical size
-        int sizeYPlus1 = sizeXZ + 1;
-        heightMap = generateHeightMap(heightMap, chunkX * sizeXZ, 0, chunkZ * sizeXZ, sizeXZPlus1, sizeY, sizeYPlus1);
+        heightMap = generateHeightMap(heightMap, chunkX << 1, chunkZ << 1);
 
-        for (int xSection = 0; xSection < sizeXZ; ++xSection) {
-            for (int zSection = 0; zSection < sizeXZ; ++zSection) {
+        for (int xSection = 0; xSection < 2; ++xSection) {
+            for (int zSection = 0; zSection < 2; ++zSection) {
                 for (int yChunk = 0; yChunk < 32; ++yChunk) {
-                    double yLerpAmount = 0.25;
-                    double density00 = heightMap[((xSection) * sizeYPlus1 + zSection) * sizeY + yChunk];
-                    double density01 = heightMap[((xSection) * sizeYPlus1 + zSection + 1) * sizeY + yChunk];
-                    double density10 = heightMap[((xSection + 1) * sizeYPlus1 + zSection) * sizeY + yChunk];
-                    double density11 = heightMap[((xSection + 1) * sizeYPlus1 + zSection + 1) * sizeY + yChunk];
-                    double yDelta00 = (heightMap[((xSection) * sizeYPlus1 + zSection) * sizeY + yChunk + 1] - density00) * yLerpAmount;
-                    double yDelta01 = (heightMap[((xSection) * sizeYPlus1 + zSection + 1) * sizeY + yChunk + 1] - density01) * yLerpAmount;
-                    double yDelta10 = (heightMap[((xSection + 1) * sizeYPlus1 + zSection) * sizeY + yChunk + 1] - density10) * yLerpAmount;
-                    double yDelta11 = (heightMap[((xSection + 1) * sizeYPlus1 + zSection + 1) * sizeY + yChunk + 1] - density11) * yLerpAmount;
+                    double density00 = heightMap[(xSection * 3 + zSection) * 33 + yChunk];
+                    double density01 = heightMap[(xSection * 3 + zSection + 1) * 33 + yChunk];
+                    double density10 = heightMap[((xSection + 1) * 3 + zSection) * 33 + yChunk];
+                    double density11 = heightMap[((xSection + 1) * 3 + zSection + 1) * 33 + yChunk];
+                    double yDelta00 = (heightMap[(xSection * 3 + zSection) * 33 + yChunk + 1] - density00) * 0.25;
+                    double yDelta01 = (heightMap[(xSection * 3 + zSection + 1) * 33 + yChunk + 1] - density01) * 0.25;
+                    double yDelta10 = (heightMap[((xSection + 1) * 3 + zSection) * 33 + yChunk + 1] - density10) * 0.25;
+                    double yDelta11 = (heightMap[((xSection + 1) * 3 + zSection + 1) * 33 + yChunk + 1] - density11) * 0.25;
 
                     for (int ySubChunk = 0; ySubChunk < 4; ++ySubChunk) {
-                        double xLerpAmount = 0.125;
                         double density0 = density00;
                         double density1 = density01;
-                        double xDelta0 = (density10 - density00) * xLerpAmount;
-                        double xDelta1 = (density11 - density01) * xLerpAmount;
 
                         for (int xSubChunk = 0; xSubChunk < 8; ++xSubChunk) {
-                            double zLerpAmount = 0.125;
                             double density = density0;
-                            double zDelta = (density1 - density0) * zLerpAmount;
 
                             for (int zSubChunk = 0; zSubChunk < 8; ++zSubChunk) {
                                 // Generate Holystone where density is positive
                                 if (density > 0.0) {
-                                    int x = xSubChunk + xSection * 8;
-                                    int y = yChunk * 4 + ySubChunk;
-                                    int z = zSubChunk + zSection * 8;
+                                    int x = xSubChunk + (xSection << 3);
+                                    int y = (yChunk << 2) + ySubChunk;
+                                    int z = zSubChunk + (zSection << 3);
 
                                     // Direct section access - work with Block instance directly
-                                    var section = chunk.getOrCreateSection(y, true);
+                                    var section = chunk.getOrCreateSection(y, false);
                                     if (section != null) {
                                         section.setBlockState(x, y & 15, z, AetherBlocks.Holystone.getDefaultState());
                                     }
                                 }
 
-                                density += zDelta;
+                                density += (density1 - density0) * 0.125;
                             }
 
-                            density0 += xDelta0;
-                            density1 += xDelta1;
+                            density0 += (density10 - density00) * 0.125;
+                            density1 += (density11 - density01) * 0.125;
                         }
 
                         density00 += yDelta00;
@@ -106,51 +97,103 @@ public class ChunkProviderAether implements ChunkSource {
             }
         }
     }
+     */
+
+    public void buildTerrain(int chunkX, int chunkZ, FlattenedChunk chunk) {
+        heightMap = generateHeightMap(heightMap, chunkX << 1, chunkZ << 1);
+
+        for (int xSection = 0; xSection < 2; ++xSection) {
+            for (int zSection = 0; zSection < 2; ++zSection) {
+                for (int yChunk = 0; yChunk < 32; ++yChunk) {
+                    int baseIdx00 = (xSection * 3 + zSection) * 33 + yChunk;
+                    int baseIdx01 = (xSection * 3 + (zSection + 1)) * 33 + yChunk;
+                    int baseIdx10 = ((xSection + 1) * 3 + zSection) * 33 + yChunk;
+                    int baseIdx11 = ((xSection + 1) * 3 + (zSection + 1)) * 33 + yChunk;
+                    double d00 = heightMap[baseIdx00];
+                    double d01 = heightMap[baseIdx01];
+                    double d10 = heightMap[baseIdx10];
+                    double d11 = heightMap[baseIdx11];
+                    double yDelta00 = (heightMap[baseIdx00 + 1] - d00) * 0.25;
+                    double yDelta01 = (heightMap[baseIdx01 + 1] - d01) * 0.25;
+                    double yDelta10 = (heightMap[baseIdx10 + 1] - d10) * 0.25;
+                    double yDelta11 = (heightMap[baseIdx11 + 1] - d11) * 0.25;
+
+                    for (int ySubChunk = 0; ySubChunk < 4; ++ySubChunk) {
+                        double density0 = d00;
+                        double density1 = d01;
+
+                        int y = (yChunk << 2) + ySubChunk;
+                        var section = chunk.getOrCreateSection(y, false);
+
+                        for (int xSubChunk = 0; xSubChunk < 8; ++xSubChunk) {
+                            double density = density0;
+                            int x = xSubChunk + (xSection << 3);
+
+                            for (int zSubChunk = 0; zSubChunk < 8; ++zSubChunk) {
+                                if (density > 0.0) {
+                                    int z = zSubChunk + (zSection << 3);
+
+                                    if (section != null) {
+                                        section.setBlockState(x, y & 15, z, AetherBlocks.Holystone.getDefaultState());
+                                    }
+                                }
+
+                                density += (density1 - density0) * 0.125;
+                            }
+
+                            density0 += (d10 - d00) * 0.125;
+                            density1 += (d11 - d01) * 0.125;
+                        }
+
+                        d00 += yDelta00;
+                        d01 += yDelta01;
+                        d10 += yDelta10;
+                        d11 += yDelta11;
+                    }
+                }
+            }
+        }
+    }
 
     // Build the surface layers (grass, dirt, etc.)
     public void buildSurfaces(int chunkX, int chunkZ, FlattenedChunk chunk) {
-        double noiseScale = 0.03125;
-        depthBuffer = perlinNoise2.create(depthBuffer, chunkX * 16, chunkZ * 16, 0.0, 16, 16, 1, noiseScale * 2.0, noiseScale * 2.0, noiseScale * 2.0);
+        depthBuffer = perlinNoise2.create(depthBuffer, chunkX << 4, chunkZ << 4, 0.0, 16, 16, 1, 0.0625, 0.0625, 0.0625);
+
+        Block airBlock = Block.BLOCKS[0];
+        Block fillerBlock = AetherBlocks.Dirt;
+        Block stoneBlock = AetherBlocks.Holystone;
+        Block grassBlock = AetherBlocks.Grass;
+
+        var sections = new Object[8];
+        for (int yCoord = 0; yCoord < 128; yCoord += 16) {
+            sections[yCoord >> 4] = chunk.getOrCreateSection(yCoord, false);
+        }
 
         for (int x = 0; x < 16; ++x) {
             for (int z = 0; z < 16; ++z) {
                 int surfaceDepth = (int) (depthBuffer[x + z * 16] / 3.0 + 3.0 + random.nextDouble() * 0.25);
                 int runDepth = -1;
 
-                // Work with Block instances directly
-                Block topBlock;
-                Block fillerBlock = AetherBlocks.Dirt;
-                Block stoneBlock = AetherBlocks.Holystone;
-
                 for (int y = 127; y >= 0; --y) {
-                    // Direct section access to get block
-                    var section = chunk.getOrCreateSection(y, false);
+                    var section = (ChunkSection) sections[y >> 4];
                     if (section == null) continue;
 
-                    BlockState currentState = section.getBlockState(z, y & 15, x);
-                    Block currentBlock = currentState.getBlock();
+                    Block currentBlock = section.getBlockState(z, y & 15, x).getBlock();
 
-                    if (currentBlock == Block.BLOCKS[0]) { // Air
+                    if (currentBlock == airBlock) {
                         runDepth = -1;
                     } else if (currentBlock == stoneBlock) {
                         if (runDepth == -1) {
-                            if (surfaceDepth <= 0) {
-                                topBlock = null; // Air
-                                fillerBlock = stoneBlock;
-                            } else {
-                                topBlock = AetherBlocks.Grass;
-                                fillerBlock = AetherBlocks.Dirt;
-                            }
-
                             runDepth = surfaceDepth;
 
-                            // Set top block
-                            if (y >= 0 && topBlock != null && topBlock != currentBlock) {
+                            Block topBlock = (surfaceDepth <= 0) ? null : grassBlock;
+                            fillerBlock = (surfaceDepth <= 0) ? stoneBlock : AetherBlocks.Dirt;
+
+                            if (topBlock != null && topBlock != currentBlock) {
                                 section.setBlockState(z, y & 15, x, topBlock.getDefaultState());
                             }
                         } else if (runDepth > 0) {
                             --runDepth;
-                            // Set filler block
                             if (fillerBlock != currentBlock) {
                                 section.setBlockState(z, y & 15, x, fillerBlock.getDefaultState());
                             }
@@ -171,7 +214,6 @@ public class ChunkProviderAether implements ChunkSource {
     }
 
     public Chunk getChunk(int chunkX, int chunkZ) {
-        //random.setSeed((long) chunkX * 341873128712L + (long) chunkZ * 132897987541L);
         random.setSeed((chunkX * 341873128712L) ^ (chunkZ * 132897987541L));
 
         // Create FlattenedChunk directly instead of using byte array
@@ -253,55 +295,42 @@ public class ChunkProviderAether implements ChunkSource {
     }
 
     // Generate the heightmap using Perlin noise
-    private double[] generateHeightMap(double[] buffer, int xStart, int yStart, int zStart, int xSize, int ySize, int zSize) {
-        if (buffer == null) {
-            buffer = new double[xSize * ySize * zSize];
+    private double[] generateHeightMap(double[] buffer, int xStart, int zStart) {
+        if (buffer == null || buffer.length < 297) {
+            buffer = new double[297];
         }
 
         if (depthNoiseBuffer == null) {
-            depthNoiseBuffer = new double[xSize * ySize * zSize];
-            minLimitPerlinNoiseBuffer = new double[xSize * ySize * zSize];
-            maxLimitPerlinNoiseBuffer = new double[xSize * ySize * zSize];
+            depthNoiseBuffer = new double[297];
+            minLimitPerlinNoiseBuffer = new double[297];
+            maxLimitPerlinNoiseBuffer = new double[297];
         }
 
-        double xzScale = 684.412;
-        double yScale = 684.412;
-        depthNoiseBuffer = perlinNoise1.create(depthNoiseBuffer, xStart, yStart, zStart, xSize, ySize, zSize, xzScale / 80.0, yScale / 160.0, xzScale / 80.0);
-        minLimitPerlinNoiseBuffer = minLimitPerlinNoise.create(minLimitPerlinNoiseBuffer, xStart, yStart, zStart, xSize, ySize, zSize, xzScale, yScale, xzScale);
-        maxLimitPerlinNoiseBuffer = maxLimitPerlinNoise.create(maxLimitPerlinNoiseBuffer, xStart, yStart, zStart, xSize, ySize, zSize, xzScale, yScale, xzScale);
+        depthNoiseBuffer = perlinNoise1.create(depthNoiseBuffer, xStart, 0, zStart, 3, 33, 3, 8.55515, 4.277575, 8.55515);
+        minLimitPerlinNoiseBuffer = minLimitPerlinNoise.create(minLimitPerlinNoiseBuffer, xStart, 0, zStart, 3, 33, 3, 684.412, 684.412, 684.412);
+        maxLimitPerlinNoiseBuffer = maxLimitPerlinNoise.create(maxLimitPerlinNoiseBuffer, xStart, 0, zStart, 3, 33, 3, 684.412, 684.412, 684.412);
         int index = 0;
 
-        for (int x = 0; x < xSize; ++x) {
-            for (int z = 0; z < zSize; ++z) {
-                for (int y = 0; y < ySize; ++y) {
-                    double density;
-
+        for (int x = 0; x < 3; ++x) {
+            for (int z = 0; z < 3; ++z) {
+                for (int y = 0; y < 33; ++y) {
                     double minLimit = minLimitPerlinNoiseBuffer[index] / 512.0;
                     double maxLimit = maxLimitPerlinNoiseBuffer[index] / 512.0;
-                    double depthNoise = (depthNoiseBuffer[index] / 10.0 + 1.0) / 2.0;
-                    if (depthNoise < 0.0) {
-                        density = minLimit;
-                    } else if (depthNoise > 1.0) {
-                        density = maxLimit;
-                    } else {
-                        density = minLimit + (maxLimit - minLimit) * depthNoise;
+
+                    double depthNoise = Math.max(0.0, Math.min(1.0, (depthNoiseBuffer[index] / 10.0 + 1.0) / 2.0));
+                    double density = minLimit + (maxLimit - minLimit) * depthNoise - 8.0;
+
+                    if (y > 1) {
+                        double topFade = (y - 1) / 31.0;
+                        density -= topFade * (density + 30.0);
                     }
 
-                    density -= 8.0;
-                    int topFadeStart = 32;
-                    if (y > ySize - topFadeStart) {
-                        double topFade = (float) (y - (ySize - topFadeStart)) / ((float) topFadeStart - 1.0F);
-                        density = density * (1.0 - topFade) + -30.0 * topFade;
+                    if (y < 8) {
+                        double bottomFade = (8 - y) / 7.0;
+                        density -= bottomFade * (density + 30.0);
                     }
 
-                    topFadeStart = 8;
-                    if (y < topFadeStart) {
-                        double bottomFade = (float) (topFadeStart - y) / ((float) topFadeStart - 1.0F);
-                        density = density * (1.0 - bottomFade) + -30.0 * bottomFade;
-                    }
-
-                    buffer[index] = density;
-                    ++index;
+                    buffer[index++] = density;
                 }
             }
         }

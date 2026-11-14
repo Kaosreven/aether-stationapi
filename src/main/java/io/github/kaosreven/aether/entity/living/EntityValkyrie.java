@@ -55,9 +55,9 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
     public EntityValkyrie(World world) {
         super(world);
         this.setBoundingBoxSpacing(0.8F, 1.6F);
-        this.texture = "aether:stationapi/textures/mobs/valkyrie.png";
         this.teleTimer = this.random.nextInt(250);
-        this.health = this.maxHealth = 50;
+        setTextureState((byte) 0);
+        this.health = 50;
         this.movementSpeed = 0.5F;
         this.timeLeft = 1200;
         this.attackStrength = 7;
@@ -71,13 +71,14 @@ public class EntityValkyrie extends EntityDungeonMob implements BossLivingEntity
         this.setBoundingBoxSpacing(0.8F, 1.6F);
         this.bossName = NameGen.gen();
         if (flag) {
-            this.health = this.maxHealth = 500;
+            this.health = 500;
             this.boss = true;
-            this.texture = "aether:stationapi/textures/mobs/valkyrie2.png";
+            //this.texture = "aether:stationapi/textures/mobs/valkyrie2.png";
         } else {
-            this.health = this.maxHealth = 50;
-            this.texture = "aether:stationapi/textures/mobs/valkyrie.png";
+            this.health = 50;
+            //this.texture = "aether:stationapi/textures/mobs/valkyrie.png";
         }
+        setTextureState((byte) (flag ? 1 : 0));
         this.teleTimer = this.random.nextInt(250);
         this.movementSpeed = 0.5F;
         this.timeLeft = 1200;

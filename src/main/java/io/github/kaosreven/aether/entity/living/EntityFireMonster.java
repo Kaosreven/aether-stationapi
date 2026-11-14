@@ -60,7 +60,7 @@ public class EntityFireMonster extends FlyingEntity implements BossLivingEntity,
         this.orgY = MathHelper.floor(this.boundingBox.minY) + 1;
         this.orgZ = MathHelper.floor(this.z);
         this.wideness = 10;
-        this.health = this.maxHealth = 50;
+        this.health = 50;
         this.speedness = 0.5 - (double) this.health / 70.0 * 0.2;
         this.direction = 0;
         this.entCount = this.random.nextInt(6);

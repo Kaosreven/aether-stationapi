@@ -54,7 +54,7 @@ public class EntitySlider extends FlyingEntity implements BossLivingEntity, MobS
         this.yaw = 0.0F;
         this.pitch = 0.0F;
         this.setBoundingBoxSpacing(2.0F, 2.0F);
-        this.health = this.maxHealth = 500;
+        this.health = getMaxHP();
         this.dennis = 1;
         this.texture = "aether:stationapi/textures/mobs/sliderSleep.png";
         this.chatTime = 60;
@@ -425,8 +425,7 @@ public class EntitySlider extends FlyingEntity implements BossLivingEntity, MobS
         if (e1 instanceof PlayerEntity p1) {
             ItemStack stack = p1.getHand();
             if (stack != null && stack.getItem() != null) {
-                if (stack.getItem() instanceof ToolItem) {
-                    ToolItem tool = (ToolItem) stack.getItem();
+                if (stack.getItem() instanceof ToolItem tool) {
                     if (!tool.isSuitableFor(Block.STONE)) {
                         this.chatItUp("Hmm. Perhaps I need to attack it with a Pickaxe?");
                         return false;

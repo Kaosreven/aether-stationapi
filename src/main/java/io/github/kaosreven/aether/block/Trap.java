@@ -46,16 +46,16 @@ public class Trap extends TemplateTranslucentBlock {
                 int x = MathHelper.floor((double) i);
                 int y = MathHelper.floor((double) j);
                 int z = MathHelper.floor((double) k);
+                Entity spawnedentity = new EntitySentry(world);
                 switch (world.getBlockMeta(i, j, k)) {
                     case 0:
-                        EntitySentry entitysentry = new EntitySentry(world);
-                        entitysentry.setPosition(x + 0.5, y + 1.5, z + 0.5);
-                        world.spawnEntity(entitysentry);
                         break;
                     case 1:
-                        EntityValkyrie entityvalk = new EntityValkyrie(world, (double) x + 0.5, (double) y + 1.5, (double) z + 0.5, false);
-                        world.spawnEntity(entityvalk);
+                        spawnedentity = new EntityValkyrie(world);
+                        break;
                 }
+                spawnedentity.setPosition(x + 0.5, y + 1.5, z + 0.5);
+                world.spawnEntity(spawnedentity);
 
                 world.setBlock(i, j, k, AetherBlocks.DungeonStone.id, world.getBlockMeta(i, j, k));
             }

@@ -13,6 +13,7 @@ import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.ChunkSource;
 import net.minecraft.world.gen.feature.Feature;
 import net.minecraft.world.gen.feature.LakeFeature;
+import net.modificationstation.stationapi.api.block.BlockState;
 import net.modificationstation.stationapi.impl.world.chunk.ChunkSection;
 import net.modificationstation.stationapi.impl.world.chunk.FlattenedChunk;
 
@@ -33,6 +34,13 @@ public class ChunkProviderAether implements ChunkSource {
     private double[] heightMap;
     private double[] depthBuffer = new double[256];
 
+
+    BlockState airBlock = Block.BLOCKS[0].getDefaultState();
+    BlockState fillerBlock = AetherBlocks.Dirt.getDefaultState();
+    BlockState stoneBlock = AetherBlocks.Holystone.getDefaultState();
+    BlockState grassBlock = AetherBlocks.Grass.getDefaultState();
+    BlockState dirtBlock = AetherBlocks.Dirt.getDefaultState();
+
     public ChunkProviderAether(World world, long seed) {
         this.world = world;
         this.random = new FastRandom(seed);
@@ -42,62 +50,6 @@ public class ChunkProviderAether implements ChunkSource {
         this.perlinNoise2 = new OctavePerlinNoiseSampler(random, 4);
         this.forestNoise = new OctavePerlinNoiseSampler(random, 8);
     }
-
-    /*
-    // Build the base terrain using noise generation
-    public void buildTerrain(int chunkX, int chunkZ, FlattenedChunk chunk) {
-        heightMap = generateHeightMap(heightMap, chunkX << 1, chunkZ << 1);
-
-        for (int xSection = 0; xSection < 2; ++xSection) {
-            for (int zSection = 0; zSection < 2; ++zSection) {
-                for (int yChunk = 0; yChunk < 32; ++yChunk) {
-                    double density00 = heightMap[(xSection * 3 + zSection) * 33 + yChunk];
-                    double density01 = heightMap[(xSection * 3 + zSection + 1) * 33 + yChunk];
-                    double density10 = heightMap[((xSection + 1) * 3 + zSection) * 33 + yChunk];
-                    double density11 = heightMap[((xSection + 1) * 3 + zSection + 1) * 33 + yChunk];
-                    double yDelta00 = (heightMap[(xSection * 3 + zSection) * 33 + yChunk + 1] - density00) * 0.25;
-                    double yDelta01 = (heightMap[(xSection * 3 + zSection + 1) * 33 + yChunk + 1] - density01) * 0.25;
-                    double yDelta10 = (heightMap[((xSection + 1) * 3 + zSection) * 33 + yChunk + 1] - density10) * 0.25;
-                    double yDelta11 = (heightMap[((xSection + 1) * 3 + zSection + 1) * 33 + yChunk + 1] - density11) * 0.25;
-
-                    for (int ySubChunk = 0; ySubChunk < 4; ++ySubChunk) {
-                        double density0 = density00;
-                        double density1 = density01;
-
-                        for (int xSubChunk = 0; xSubChunk < 8; ++xSubChunk) {
-                            double density = density0;
-
-                            for (int zSubChunk = 0; zSubChunk < 8; ++zSubChunk) {
-                                // Generate Holystone where density is positive
-                                if (density > 0.0) {
-                                    int x = xSubChunk + (xSection << 3);
-                                    int y = (yChunk << 2) + ySubChunk;
-                                    int z = zSubChunk + (zSection << 3);
-
-                                    // Direct section access - work with Block instance directly
-                                    var section = chunk.getOrCreateSection(y, false);
-                                    if (section != null) {
-                                        section.setBlockState(x, y & 15, z, AetherBlocks.Holystone.getDefaultState());
-                                    }
-                                }
-
-                                density += (density1 - density0) * 0.125;
-                            }
-
-                            density0 += (density10 - density00) * 0.125;
-                            density1 += (density11 - density01) * 0.125;
-                        }
-
-                        density00 += yDelta00;
-                        density01 += yDelta01;
-                        density10 += yDelta10;
-                        density11 += yDelta11;
-                    }
-                }
-            }
-        }
-    }
-     */
 
     public void buildTerrain(int chunkX, int chunkZ, FlattenedChunk chunk) {
         heightMap = generateHeightMap(heightMap, chunkX << 1, chunkZ << 1);
@@ -134,7 +86,7 @@ public class ChunkProviderAether implements ChunkSource {
                                     int z = zSubChunk + (zSection << 3);
 
                                     if (section != null) {
-                                        section.setBlockState(x, y & 15, z, AetherBlocks.Holystone.getDefaultState());
+                                        section.setBlockState(x, y & 15, z, stoneBlock);
                                     }
                                 }
 
@@ -159,11 +111,6 @@ public class ChunkProviderAether implements ChunkSource {
     public void buildSurfaces(int chunkX, int chunkZ, FlattenedChunk chunk) {
         depthBuffer = perlinNoise2.create(depthBuffer, chunkX << 4, chunkZ << 4, 0.0, 16, 16, 1, 0.0625, 0.0625, 0.0625);
 
-        Block airBlock = Block.BLOCKS[0];
-        Block fillerBlock = AetherBlocks.Dirt;
-        Block stoneBlock = AetherBlocks.Holystone;
-        Block grassBlock = AetherBlocks.Grass;
-
         var sections = new Object[8];
         for (int yCoord = 0; yCoord < 128; yCoord += 16) {
             sections[yCoord >> 4] = chunk.getOrCreateSection(yCoord, false);
@@ -178,7 +125,8 @@ public class ChunkProviderAether implements ChunkSource {
                     var section = (ChunkSection) sections[y >> 4];
                     if (section == null) continue;
 
-                    Block currentBlock = section.getBlockState(z, y & 15, x).getBlock();
+                    int ChunkHeight = y & 15;
+                    BlockState currentBlock = section.getBlockState(z, ChunkHeight, x);
 
                     if (currentBlock == airBlock) {
                         runDepth = -1;
@@ -186,16 +134,16 @@ public class ChunkProviderAether implements ChunkSource {
                         if (runDepth == -1) {
                             runDepth = surfaceDepth;
 
-                            Block topBlock = (surfaceDepth <= 0) ? null : grassBlock;
-                            fillerBlock = (surfaceDepth <= 0) ? stoneBlock : AetherBlocks.Dirt;
+                            BlockState topBlock = (surfaceDepth <= 0) ? null : grassBlock;
+                            fillerBlock = (surfaceDepth <= 0) ? stoneBlock : dirtBlock;
 
                             if (topBlock != null && topBlock != currentBlock) {
-                                section.setBlockState(z, y & 15, x, topBlock.getDefaultState());
+                                section.setBlockState(z, ChunkHeight, x, topBlock);
                             }
                         } else if (runDepth > 0) {
                             --runDepth;
                             if (fillerBlock != currentBlock) {
-                                section.setBlockState(z, y & 15, x, fillerBlock.getDefaultState());
+                                section.setBlockState(z, ChunkHeight, x, fillerBlock);
                             }
                         }
                     }

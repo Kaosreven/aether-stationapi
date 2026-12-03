@@ -30,7 +30,6 @@
       "${maven_group}.${mod_id}.events.AetherRecipes",
       "${maven_group}.${mod_id}.achievement.AetherAchievements",
       "${maven_group}.${mod_id}.gen.portal.AetherPortalListener",
-      "${maven_group}.${mod_id}.gen.biome.AetherBiomes",
       "${maven_group}.${mod_id}.gen.dim.AetherDimensions",
       "${maven_group}.${mod_id}.gen.dim.AetherChunkListener",
       "${maven_group}.${mod_id}.events.AetherPacketListener"

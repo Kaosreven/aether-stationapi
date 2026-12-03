@@ -22,8 +22,7 @@
     "client.WorldEventRendererMixin",
     "client.InGameHudMixinJumps",
     "client.ClientPlayerMountMixin",
-    "client.InGameHudPoison",
-    "client.BiomeMixin"
+    "client.InGameHudPoison"
   ],
   "injectors": {
     "defaultRequire": 1

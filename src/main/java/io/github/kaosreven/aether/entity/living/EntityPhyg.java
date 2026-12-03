@@ -88,6 +88,7 @@ public class EntityPhyg extends EntityAetherAnimal implements MobSpawnDataProvid
                 : "aether:stationapi/textures/mobs/Mob_FlyingPigBase.png";
     }
 
+    @Override
     protected void jump() {
         this.velocityY = 0.6;
     }

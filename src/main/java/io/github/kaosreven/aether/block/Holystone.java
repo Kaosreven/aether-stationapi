@@ -2,6 +2,7 @@ package io.github.kaosreven.aether.block;
 
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.block.MetaNamedBlockItemProvider;
 import net.modificationstation.stationapi.api.template.block.TemplateBlock;
@@ -16,8 +17,8 @@ public class Holystone extends TemplateBlock implements MetaNamedBlockItemProvid
     }
 
     public void afterBreak(World world, PlayerEntity entityplayer, int x, int y, int z, int meta) {
-        /*
         ItemStack stack = new ItemStack(this.asItem().id, 1, meta <= 1 ? 1 : 3);
+        /*
         if (UtilSkyroot.pickaxe(entityplayer) && (meta == 0 || meta == 2)) {
             stack.count *= 2;
         }

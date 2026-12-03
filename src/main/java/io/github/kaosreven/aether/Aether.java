@@ -10,7 +10,7 @@ import org.apache.logging.log4j.Logger;
 public class Aether implements ModInitializer {
     @SuppressWarnings("UnstableApiUsage")
     public static final Namespace NAMESPACE = Namespace.resolve();
-    public static final Logger LOGGER = NAMESPACE.getLogger("AetherEx");
+    public static final Logger LOGGER = NAMESPACE.getLogger("Aether");
 
     @Override
     public void onInitialize() {

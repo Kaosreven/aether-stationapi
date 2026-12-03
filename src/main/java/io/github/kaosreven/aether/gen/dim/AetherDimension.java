@@ -28,7 +28,7 @@ public class AetherDimension extends Dimension implements TravelMessageProvider 
 
     @Override
     protected void initBiomeSource() {
-        biomeSource = new AetherBiomeSource(1, world);
+        biomeSource = new AetherBiomeSource(world);
     }
 
     @Override

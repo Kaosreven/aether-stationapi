@@ -1,4 +1,4 @@
-package io.github.kaosreven.aether.gen.feature;
+package io.github.kaosreven.aether.gen.feature.terrain;
 
 import io.github.kaosreven.aether.block.AetherBlocks;
 import net.minecraft.world.World;

@@ -1,9 +1,10 @@
 package io.github.kaosreven.aether.gen.dim;
 
 import io.github.kaosreven.aether.block.AetherBlocks;
-import io.github.kaosreven.aether.gen.feature.*;
+import io.github.kaosreven.aether.gen.feature.terrain.AetherGenGoldenOak;
 import io.github.kaosreven.aether.gen.feature.terrain.AetherGenLiquids;
 import io.github.kaosreven.aether.gen.feature.terrain.AetherGenQuicksoil;
+import io.github.kaosreven.aether.gen.feature.terrain.AetherGenSkyroot;
 import net.minecraft.block.Block;
 import net.minecraft.block.SandBlock;
 import net.minecraft.client.gui.screen.LoadingDisplay;

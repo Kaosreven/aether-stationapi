@@ -1,7 +1,6 @@
 package io.github.kaosreven.aether.gen.feature.terrain;
 
 import io.github.kaosreven.aether.block.AetherBlocks;
-import io.github.kaosreven.aether.gen.feature.AetherGenGoldenOak;
 import io.github.kaosreven.aether.gen.feature.dungeons.AetherGenDungeonGold;
 import net.minecraft.block.Block;
 import net.minecraft.util.math.MathHelper;

@@ -1,7 +1,7 @@
 package io.github.kaosreven.aether.block;
 
-import io.github.kaosreven.aether.gen.feature.AetherGenGoldenOak;
-import io.github.kaosreven.aether.gen.feature.AetherGenSkyroot;
+import io.github.kaosreven.aether.gen.feature.terrain.AetherGenGoldenOak;
+import io.github.kaosreven.aether.gen.feature.terrain.AetherGenSkyroot;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.Feature;
 import net.modificationstation.stationapi.api.template.block.TemplateSaplingBlock;

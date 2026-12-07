@@ -4,7 +4,6 @@ import io.github.kaosreven.aether.network.MountInputPacket;
 import net.fabricmc.api.ModInitializer;
 import net.modificationstation.stationapi.api.util.Identifier;
 import net.modificationstation.stationapi.api.util.Namespace;
-import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public class Aether implements ModInitializer {

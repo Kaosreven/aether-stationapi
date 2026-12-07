@@ -1,6 +1,5 @@
 package io.github.kaosreven.aether.mixin;
 
-import io.github.kaosreven.aether.block.AetherBlocks;
 import net.minecraft.inventory.CraftingInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.recipe.CraftingRecipe;
